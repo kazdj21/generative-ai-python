@@ -2,12 +2,14 @@
 
 This project generates **synthetic** steel surface defect crops from authentic photographs in the public [CR7-DET dataset](https://doi.org/10.5281/zenodo.14263276). A small convolutional variational autoencoder (VAE) learns an eight-dimensional latent representation and decodes sampled vectors into 64 × 64 grayscale images. The results are an educational experiment on this dataset, not evidence that the images are suitable for industrial inspection or safety decisions.
 
+The [full public GitHub repository](https://github.com/kazdj21/generative-ai-python) contains the original dataset files and the complete project. The compact Udacity submission ZIP omits the 8,280 dataset image and label files to meet the submission file-count limit; the dataset can also be downloaded from Zenodo using the instructions below.
+
 ## Repository contents
 
 | Path | Purpose |
 | --- | --- |
 | `generative_model.ipynb` | Source validation, duplicate screening, partitioning, crop preparation, VAE training, generation, plots, and evaluation |
-| `data/CR7-DET/image/`, `data/CR7-DET/label/` | Original JPG photographs and matching YOLO annotation files read by the notebook |
+| `data/CR7-DET/image/`, `data/CR7-DET/label/` | Local input paths for the original JPG photographs and matching YOLO annotations; download separately for the compact submission |
 | `models/steel_defect_vae_best.pth` | Weights and configuration from the lowest validation-loss epoch |
 | `results/source_manifest.csv`, `results/annotation_manifest.csv`, `results/crop_manifest.csv` | Source relationships, annotation metadata, and selected crop coordinates and partitions |
 | `results/training_history.csv`, `results/latent_diagnostics.csv` | Per-epoch losses and timing; validation latent statistics |
@@ -19,11 +21,11 @@ This project generates **synthetic** steel surface defect crops from authentic p
 | `module_summary.pdf` | Analysis and ethics report for submission |
 | `requirements.txt` | Package versions from the working environment, generated with `pip freeze` |
 
-The required submission items are the notebook, dataset, `module_summary.pdf`, and `requirements.txt`. The saved model, manifests, and figures support review and reproducibility.
+The required submission items are the notebook, `module_summary.pdf`, `requirements.txt`, and an included or accessible dataset. This compact submission documents access to the public CR7-DET dataset instead of bundling its 8,280 image and label files. The saved model, manifests, and figures support review and reproducibility.
 
 ## Reproduce the notebook
 
-1. Keep the original dataset folders at `data/CR7-DET/image/` and `data/CR7-DET/label/`, and run the notebook with the project root as the working directory. The data is included here. If it needs to be obtained again, use the [CR7-DET Zenodo record](https://doi.org/10.5281/zenodo.14263276) and preserve the image and label filenames.
+1. Download the public `CR7-DET.zip` from the [CR7-DET Zenodo record](https://doi.org/10.5281/zenodo.14263276) (DOI: `10.5281/zenodo.14263276`). The source archive contains `CR7-DET/CR7-DET/image/` and `CR7-DET/CR7-DET/label/`; copy those two inner folders to `data/CR7-DET/image/` and `data/CR7-DET/label/` beside the notebook, preserving their filenames. Confirm that each destination has 4,140 files. The compact submission ZIP does not contain the original dataset files. Run the notebook with the project root as the working directory.
 2. Use a notebook-capable IDE such as PyCharm or install a Jupyter frontend separately. `requirements.txt` includes `ipykernel` but does not include Jupyter Notebook or JupyterLab; for a standalone frontend, install one in your environment (for example, `python -m pip install jupyterlab`). The recorded run used a PyCharm-configured Python **3.14.3** virtual environment on Windows 11; the notebook reported **AMD64** architecture, eight CPU threads, and PyTorch **2.15.0+cpu**. The model explicitly runs on the CPU with `num_workers=0`.
 3. Install the recorded packages in a virtual environment. For example, in Windows PowerShell:
 
